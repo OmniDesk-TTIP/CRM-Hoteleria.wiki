@@ -1,4 +1,4 @@
-# US-1: Resolver dudas frecuentes mediante chat
+# [5] US-1: Resolver dudas frecuentes mediante chat
 
 ## 📖 Descripción
 > **Como** potencial huésped,
@@ -43,3 +43,30 @@
 - **CA6 - Consultas sobre Ubicación y Traslados:** Chamber debe indicar que el hotel es céntrico (a 4 cuadras de la plaza principal) y ofrecer la información del transfer al aeropuerto (costo de 35 USD, requiere reserva con 24 hs en recepción).
 
 - **CA7 - Derivación o Fuera de Dominio (Fallback):** Si el usuario hace una consulta que Chamber no puede resolver con la información base, el asistente debe informar que la recepción física está abierta las 24 horas, los 7 días de la semana, con personal bilingüe (español e inglés) dispuesto a ayudarle.
+
+
+# [8] US-2: Consultar disponibilidad para hospedarse
+
+## 📖 Descripción
+> **Como** huésped,
+> **quiero** indicarle al bot mis fechas de viaje y preferencias (tipo de habitación y cantidad de personas),
+> **para** saber qué opciones hay disponibles en la base de datos.
+
+---
+
+## 📋 Subtareas
+
+- [ ] **Backend:** Crear el modelo SQL (entidades) para Habitaciones y Disponibilidad.
+- [ ] **Backend:** Persistencia en SQL de la conversación con el cliente/huésped.
+- [ ] **IA / Flujo:** Desarrollar el flujo conversacional en Telegram para capturar de forma ordenada: Fecha Desde, Fecha Hasta y Tipo de Servicio (Doble, Triple, etc.).
+- [ ] **Backend:** Chequeo de disponibilidad en base de datos SQL.
+- [ ] **Backend:** Persistencia de reserva en DB.
+- [ ] **Testing:** Testeo de la lógica de disponibilidad.
+
+---
+
+## ✅ Criterios de Aceptación
+
+- **CA1 - Comprensión y Consulta:** El bot logra extraer correctamente las fechas y preferencias del lenguaje natural del usuario, consulta la base de datos SQL y responde con las opciones de habitaciones disponibles.
+- **CA2 - Prevención de Overbooking:** El sistema debe asegurar que no se puedan generar dos reservas de una misma habitación para la misma fecha a dos o más huéspedes distintos (manejo de concurrencia en la base de datos).
+- **CA3 - Tolerancia a fallos (Fallback de IA):** Si el servicio de Gemini da error o agota el tiempo de espera (timeout), el bot debe capturar la excepción y emitir una respuesta momentánea o de contingencia al usuario para no interrumpir abruptamente la experiencia.
