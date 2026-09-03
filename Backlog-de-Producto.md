@@ -82,7 +82,7 @@
 
 ## 📋 Subtareas
 
-- [ ] **Backend:** Crear un `PricingService` que reciba las fechas y el `basePrice` de la habitación, y calcule la cantidad de noches reales, el precio total y el monto exacto de la seña.
+- [ ] **Backend:** Crear un `ReservationService` que reciba las fechas y el `basePrice` de la habitación, y calcule la cantidad de noches reales, el precio total y el monto exacto de la seña.
 - [ ] **Backend / Integración:** Preparar el formato de salida numérico del servicio para que sea directamente compatible con la futura generación de la preferencia de pago en el sandbox de Mercado Pago.
 - [ ] **IA / Flujo:** Actualizar el orquestador para que inyecte el resultado del `PricingService` en el prompt de Gemini, logrando que "Chamber" comunique el precio de forma natural dentro de la conversación en Telegram.
 - [ ] **Testing:** Escribir tests unitarios exclusivos para el `PricingService`, verificando casos especiales (ej. cálculo correcto de noches si el check-in y check-out cruzan de mes o año).
