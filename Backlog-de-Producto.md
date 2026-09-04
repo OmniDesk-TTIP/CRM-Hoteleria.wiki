@@ -71,12 +71,12 @@
 - **CA2 - Prevención de Overbooking:** El sistema debe asegurar que no se puedan generar dos reservas de una misma habitación para la misma fecha a dos o más huéspedes distintos (manejo de concurrencia en la base de datos).
 - **CA3 - Tolerancia a fallos (Fallback de IA):** Si el servicio de Gemini da error o agota el tiempo de espera (timeout), el bot debe capturar la excepción y emitir una respuesta momentánea o de contingencia al usuario para no interrumpir abruptamente la experiencia.
 
-# [5] US-5: Cotización vía Telegram
+# [5] US-5: Cotizar y Confirmar Reserva
 
 ## 📖 Descripción
-> **Como** huésped,
+> **Como** futuro huésped,
 > **quiero** obtener la cotización detallada de mis preferencias de estadía,
-> **para** conocer el costo total y la seña requerida antes de confirmar la reserva.
+> **para** conocer el costo total, la seña y poder confirmar mi reserva.
 
 ---
 
@@ -84,8 +84,8 @@
 
 - [ ] **Backend:** Crear un `ReservationService` que reciba las fechas y el `basePrice` de la habitación, y calcule la cantidad de noches reales, el precio total y el monto exacto de la seña.
 - [ ] **Backend / Integración:** Preparar el formato de salida numérico del servicio para que sea directamente compatible con la futura generación de la preferencia de pago en el sandbox de Mercado Pago.
-- [ ] **IA / Flujo:** Actualizar el orquestador para que inyecte el resultado del `PricingService` en el prompt de Gemini, logrando que "Chamber" comunique el precio de forma natural dentro de la conversación en Telegram.
-- [ ] **Testing:** Escribir tests unitarios exclusivos para el `PricingService`, verificando casos especiales (ej. cálculo correcto de noches si el check-in y check-out cruzan de mes o año).
+- [ ] **IA / Flujo:** Actualizar el orquestador para que inyecte el resultado del `ReservationService` en el prompt de Gemini, logrando que "Chamber" comunique el precio de forma natural dentro de la conversación en Telegram.
+- [ ] **Testing:** Escribir tests unitarios exclusivos para el `ReservationService`, verificando casos especiales (ej. cálculo correcto de noches si el check-in y check-out cruzan de mes o año).
 
 ---
 
