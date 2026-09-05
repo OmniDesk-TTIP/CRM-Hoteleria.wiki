@@ -71,7 +71,7 @@
 - **CA2 - Prevención de Overbooking:** El sistema debe asegurar que no se puedan generar dos reservas de una misma habitación para la misma fecha a dos o más huéspedes distintos (manejo de concurrencia en la base de datos).
 - **CA3 - Tolerancia a fallos (Fallback de IA):** Si el servicio de Gemini da error o agota el tiempo de espera (timeout), el bot debe capturar la excepción y emitir una respuesta momentánea o de contingencia al usuario para no interrumpir abruptamente la experiencia.
 
-# [5] US-5: Cotizar y Confirmar Reserva
+# [5] US-3: Cotizar y Confirmar Reserva
 
 ## 📖 Descripción
 > **Como** futuro huésped,
@@ -97,7 +97,7 @@
 - **CA4 - Manejo de Fechas Ilógicas:** Si el huésped solicita fechas inconsistentes (ej. fecha de check-out anterior a la de check-in), el sistema no debe lanzar un error 500; el bot debe detectarlo y pedir amablemente que corrija las fechas.
 - **CA5 - Llamado a la Acción:** Al finalizar de entregar la cotización, el asistente debe preguntar proactivamente al usuario si desea confirmar la reserva para proceder con el pago, manteniendo activo el flujo conversacional.
 
-# [8] US-6: Solicitud de pago seguro
+# [8] US-4: Solicitud de pago seguro
 
 ## 📖 Descripción
 > **Como** huésped,
@@ -122,7 +122,7 @@
 - **CA3 - Integridad de Datos:** El checkout generado debe mostrar claramente el concepto del pago (ej. "Seña Reserva - Chamber IA") y el monto exacto calculado previamente en la cotización.
 - **CA4 - Manejo de Errores API:** Si la API de Mercado Pago no responde o devuelve un error, el bot debe informar al usuario que hubo un problema al generar el link y pedirle que intente nuevamente más tarde.
 
-# [5] US-7: Confirmación automática de reserva
+# [5] US-5: Confirmación automática de reserva
 
 ## 📖 Descripción
 > **Como** huésped,
