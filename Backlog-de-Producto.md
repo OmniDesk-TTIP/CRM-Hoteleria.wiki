@@ -96,3 +96,53 @@
 - **CA3 - Condición de Disponibilidad:** El bot debe aclarar en el mensaje que la cotización está sujeta a disponibilidad y que la habitación no está bloqueada hasta que no se impacte el pago.
 - **CA4 - Manejo de Fechas Ilógicas:** Si el huésped solicita fechas inconsistentes (ej. fecha de check-out anterior a la de check-in), el sistema no debe lanzar un error 500; el bot debe detectarlo y pedir amablemente que corrija las fechas.
 - **CA5 - Llamado a la Acción:** Al finalizar de entregar la cotización, el asistente debe preguntar proactivamente al usuario si desea confirmar la reserva para proceder con el pago, manteniendo activo el flujo conversacional.
+
+# US-6: Solicitud de pago seguro
+
+## 📖 Descripción
+> **Como** huésped,
+> **quiero** que el asistente me genere un link de pago seguro de Mercado Pago basado en la cotización de mi estadía,
+> **para** poder abonar la seña y asegurar mi habitación.
+
+---
+
+## 📋 Subtareas
+
+- [ ] **Backend:** Instalar el SDK de Mercado Pago y configurar las credenciales (`ACCESS_TOKEN`) en las variables de entorno.
+- [ ] **Backend:** Crear un servicio en NestJS para estructurar y solicitar la creación de la `Preference` a la API de Mercado Pago.
+- [ ] **Backend:** Mapear los datos de la cotización (monto de la seña, título del servicio, moneda) dentro de los `items` de la preferencia.
+- [ ] **IA / Flujo:** Conectar la confirmación del huésped (obtenida en la US-5) con la llamada a este nuevo servicio para obtener el `init_point` (el link de pago).
+
+---
+
+## ✅ Criterios de Aceptación
+
+- **CA1 - Generación Exitosa:** El backend debe comunicarse correctamente con la API de Mercado Pago y retornar una URL de pago válida (`init_point`).
+- **CA2 - Entorno Seguro:** La integración debe estar configurada estrictamente para utilizar credenciales de Sandbox (entorno de pruebas), impidiendo el cobro de dinero real.
+- **CA3 - Integridad de Datos:** El checkout generado debe mostrar claramente el concepto del pago (ej. "Seña Reserva - Chamber IA") y el monto exacto calculado previamente en la cotización.
+- **CA4 - Manejo de Errores API:** Si la API de Mercado Pago no responde o devuelve un error, el bot debe informar al usuario que hubo un problema al generar el link y pedirle que intente nuevamente más tarde.
+
+# US-7: Confirmación automática de reserva
+
+## 📖 Descripción
+> **Como** huésped,
+> **quiero** abrir el link, completar el pago en mi navegador y recibir un comprobante o confirmación automática en Telegram,
+> **para** tener la seguridad absoluta de que mi reserva quedó registrada y confirmada.
+
+---
+
+## 📋 Subtareas
+
+- [ ] **IA / Flujo:** Configurar a Chamber para que envíe el link de pago al usuario en un formato amigable (por ejemplo, usando botones inline de Telegram).
+- [ ] **Backend (Webhook):** Desarrollar un endpoint público en NestJS para recibir los webhooks (notificaciones IPN) de Mercado Pago cuando el pago cambie de estado.
+- [ ] **Backend (Persistencia):** Implementar la lógica para que, al recibir un webhook de pago `approved`, se actualice el estado de la reserva en la base de datos SQL (de "Pendiente" a "Confirmada").
+- [ ] **IA / Flujo:** Desarrollar la lógica para emitir un mensaje proactivo hacia el `chat_id` del usuario en Telegram con el mensaje de confirmación final una vez aprobado el pago.
+
+---
+
+## ✅ Criterios de Aceptación
+
+- **CA1 - Accesibilidad del Link:** El bot debe entregar el link de pago en Telegram de forma que el usuario pueda abrirlo directamente en el navegador de su dispositivo móvil o PC.
+- **CA2 - Procesamiento del Webhook:** El endpoint del backend debe procesar correctamente los eventos de Mercado Pago, validando la firma o el ID del pago para evitar peticiones falsas.
+- **CA3 - Actualización de Estado:** El sistema debe evitar la doble reserva, asegurando que la habitación quede bloqueada en la base de datos SQL únicamente cuando el estado del pago sea "Aprobado".
+- **CA4 - Confirmación Proactiva:** Tras realizar el pago exitoso en el navegador, el usuario debe recibir un mensaje automático en Telegram por parte del asistente confirmando el éxito de la operación, sin necesidad de que el usuario envíe un mensaje primero.
