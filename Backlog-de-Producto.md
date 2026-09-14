@@ -157,3 +157,31 @@
 - **CA3 - Prevención de Conflictos (Update/Create):** Al crear o editar las fechas/habitación de una reserva, el sistema debe consultar la disponibilidad en PostgreSQL; si la habitación ya está ocupada para esas fechas, debe bloquear la acción y mostrar un mensaje de error claro en el frontend.
 - **CA4 - Trazabilidad (Origen):** El sistema debe poder diferenciar visualmente en la tabla qué reservas fueron generadas automáticamente por "Chamber" (Bot) y cuáles fueron cargadas de forma "Manual" por un administrador.
 - **CA5 - Cancelación Segura:** Al eliminar o cancelar una reserva, la habitación debe quedar inmediatamente liberada y disponible para nuevas consultas de disponibilidad (tanto para el bot como para carga manual). El sistema debe pedir una doble confirmación en pantalla antes de ejecutar esta acción.
+
+# US-6: Gestión del Inventario de Habitaciones (CRUD)
+
+## 📖 Descripción
+> **Como** administrador del hotel,
+> **quiero** gestionar (crear, visualizar, editar y deshabilitar) las habitaciones del sistema,
+> **para** mantener el inventario actualizado, controlar los precios base y asegurar que el asistente virtual ofrezca únicamente la disponibilidad real.
+
+---
+
+## 📋 Subtareas
+
+- [ ] **Backend (Entidad):** Crear el modelo/entidad de `Room` en PostgreSQL definiendo campos clave: número/nombre, tipo (Doble, Suite, etc.), capacidad máxima, precio base (`basePrice`) y estado (`isActive`).
+- [ ] **Backend (Endpoints):** Desarrollar los endpoints del CRUD en NestJS (`GET`, `POST`, `PATCH`, `DELETE` sobre `/rooms`).
+- [ ] **Backend (Lógica de Negocio):** Implementar validaciones en la creación para evitar números de habitación duplicados y asegurar que los precios sean valores positivos.
+- [ ] **Backend (Seguridad):** Proteger todos los endpoints del controlador de habitaciones con el *AuthGuard* para que solo acceda el administrador.
+- [ ] **Frontend (Read):** Diseñar y maquetar la vista de "Inventario" en React, mostrando una tabla o grilla con todas las habitaciones y sus características.
+- [ ] **Frontend (Create/Update):** Crear el formulario (modal o página) para cargar nuevas habitaciones o actualizar los precios de las existentes.
+- [ ] **IA / Backend (Integración):** Actualizar el servicio de disponibilidad para que Chamber consulte únicamente las habitaciones donde `isActive` sea `true`.
+
+---
+
+## ✅ Criterios de Aceptación
+
+- **CA1 - Visualización Completa:** El panel debe mostrar todo el inventario de habitaciones con sus respectivos precios, capacidades y estados actuales.
+- **CA2 - Prevención de Duplicados:** El sistema (tanto en front como en back) debe arrojar un error claro si se intenta crear una habitación con un número o identificador que ya existe.
+- **CA3 - Baja Segura (Soft Delete):** Al "eliminar" una habitación, el sistema no debe borrar el registro físicamente de la base de datos (para no romper las reservas asociadas a ella en el pasado), sino que debe cambiar su estado a inactiva/deshabilitada.
+- **CA4 - Reflejo en el Bot:** Si el administrador cambia el precio base de una habitación o la deshabilita en el panel, Chamber debe utilizar inmediatamente el nuevo valor o dejar de ofrecerla en la próxima cotización que solicite un huésped en Telegram, sin necesidad de reiniciar el servidor.
