@@ -1,4 +1,4 @@
-# [5] US-1: Resolver dudas frecuentes mediante chat
+# US-1: Resolver dudas frecuentes mediante chat
 
 ## 📖 Descripción
 > **Como** potencial huésped,
@@ -45,7 +45,7 @@
 - **CA7 - Derivación o Fuera de Dominio (Fallback):** Si el usuario hace una consulta que Chamber no puede resolver con la información base, el asistente debe informar que la recepción física está abierta las 24 horas, los 7 días de la semana, con personal bilingüe (español e inglés) dispuesto a ayudarle.
 
 
-# [8] US-2: Consultar disponibilidad para hospedarse
+# US-2: Consultar disponibilidad para hospedarse
 
 ## 📖 Descripción
 > **Como** huésped,
@@ -71,7 +71,7 @@
 - **CA2 - Prevención de Overbooking:** El sistema debe asegurar que no se puedan generar dos reservas de una misma habitación para la misma fecha a dos o más huéspedes distintos (manejo de concurrencia en la base de datos).
 - **CA3 - Tolerancia a fallos (Fallback de IA):** Si el servicio de Gemini da error o agota el tiempo de espera (timeout), el bot debe capturar la excepción y emitir una respuesta momentánea o de contingencia al usuario para no interrumpir abruptamente la experiencia.
 
-# [5] US-3: Cotizar y Confirmar Reserva
+# US-3: Cotizar y Confirmar Reserva
 
 ## 📖 Descripción
 > **Como** futuro huésped,
@@ -97,52 +97,33 @@
 - **CA4 - Manejo de Fechas Ilógicas:** Si el huésped solicita fechas inconsistentes (ej. fecha de check-out anterior a la de check-in), el sistema no debe lanzar un error 500; el bot debe detectarlo y pedir amablemente que corrija las fechas.
 - **CA5 - Llamado a la Acción:** Al finalizar de entregar la cotización, el asistente debe preguntar proactivamente al usuario si desea confirmar la reserva para proceder con el pago, manteniendo activo el flujo conversacional.
 
-# [8] US-4: Solicitud de pago seguro
+# US-4: Pago seguro y confirmación automática de reserva
 
 ## 📖 Descripción
 > **Como** huésped,
-> **quiero** que el asistente me genere un link de pago seguro de Mercado Pago basado en la cotización de mi estadía,
-> **para** poder abonar la seña y asegurar mi habitación.
+> **quiero** recibir un link de pago seguro para abonar la seña de mi estadía y obtener una confirmación automática en Telegram,
+> **para** completar mi transacción fácilmente y tener la seguridad absoluta de que mi reserva quedó registrada.
 
 ---
 
 ## 📋 Subtareas
 
-- [ ] **Backend:** Instalar el SDK de Mercado Pago y configurar las credenciales (`ACCESS_TOKEN`) en las variables de entorno.
-- [ ] **Backend:** Crear un servicio en NestJS para estructurar y solicitar la creación de la `Preference` a la API de Mercado Pago.
-- [ ] **Backend:** Mapear los datos de la cotización (monto de la seña, título del servicio, moneda) dentro de los `items` de la preferencia.
-- [ ] **IA / Flujo:** Conectar la confirmación del huésped (obtenida en la US-5) con la llamada a este nuevo servicio para obtener el `init_point` (el link de pago).
+- [ ] **Backend:** Configurar el SDK de Mercado Pago y las variables de entorno (exclusivamente credenciales de Sandbox).
+- [ ] **Backend:** Crear un servicio en NestJS para estructurar y solicitar la creación de la `Preference` (mapeando monto, moneda y título de la cotización).
+- [ ] **Backend:** Configurar las `back_urls` en la preferencia de pago para que Mercado Pago redirija al usuario a la aplicación frontend una vez finalizada la transacción.
+- [ ] **Frontend:** Desarrollar una vista de "Pago Exitoso" que reciba la redirección, muestre un mensaje de confirmación visual y ofrezca un botón para descargar el comprobante de la reserva.
+- [ ] **IA / Flujo:** Conectar la confirmación previa del huésped para que Chamber solicite el `init_point` y lo envíe en un formato amigable (ej. botón inline en Telegram).
+- [ ] **Backend:** Desarrollar un endpoint público (Webhook IPN) para recibir las notificaciones de cambio de estado desde Mercado Pago.
+- [ ] **Backend:** Implementar la lógica para actualizar el estado de la reserva en la base de datos SQL (de "Pendiente" a "Confirmada") al recibir un webhook de pago `approved`.
+- [ ] **IA / Flujo:** Desarrollar la lógica para emitir un mensaje proactivo hacia el `chat_id` del usuario confirmando el éxito de la operación.
 
 ---
 
 ## ✅ Criterios de Aceptación
 
-- **CA1 - Generación Exitosa:** El backend debe comunicarse correctamente con la API de Mercado Pago y retornar una URL de pago válida (`init_point`).
-- **CA2 - Entorno Seguro:** La integración debe estar configurada estrictamente para utilizar credenciales de Sandbox (entorno de pruebas), impidiendo el cobro de dinero real.
-- **CA3 - Integridad de Datos:** El checkout generado debe mostrar claramente el concepto del pago (ej. "Seña Reserva - Chamber IA") y el monto exacto calculado previamente en la cotización.
-- **CA4 - Manejo de Errores API:** Si la API de Mercado Pago no responde o devuelve un error, el bot debe informar al usuario que hubo un problema al generar el link y pedirle que intente nuevamente más tarde.
-
-# [5] US-5: Confirmación automática de reserva
-
-## 📖 Descripción
-> **Como** huésped,
-> **quiero** abrir el link, completar el pago en mi navegador y recibir un comprobante o confirmación automática en Telegram,
-> **para** tener la seguridad absoluta de que mi reserva quedó registrada y confirmada.
-
----
-
-## 📋 Subtareas
-
-- [ ] **IA / Flujo:** Configurar a Chamber para que envíe el link de pago al usuario en un formato amigable (por ejemplo, usando botones inline de Telegram).
-- [ ] **Backend (Webhook):** Desarrollar un endpoint público en NestJS para recibir los webhooks (notificaciones IPN) de Mercado Pago cuando el pago cambie de estado.
-- [ ] **Backend (Persistencia):** Implementar la lógica para que, al recibir un webhook de pago `approved`, se actualice el estado de la reserva en la base de datos SQL (de "Pendiente" a "Confirmada").
-- [ ] **IA / Flujo:** Desarrollar la lógica para emitir un mensaje proactivo hacia el `chat_id` del usuario en Telegram con el mensaje de confirmación final una vez aprobado el pago.
-
----
-
-## ✅ Criterios de Aceptación
-
-- **CA1 - Accesibilidad del Link:** El bot debe entregar el link de pago en Telegram de forma que el usuario pueda abrirlo directamente en el navegador de su dispositivo móvil o PC.
-- **CA2 - Procesamiento del Webhook:** El endpoint del backend debe procesar correctamente los eventos de Mercado Pago, validando la firma o el ID del pago para evitar peticiones falsas.
-- **CA3 - Actualización de Estado:** El sistema debe evitar la doble reserva, asegurando que la habitación quede bloqueada en la base de datos SQL únicamente cuando el estado del pago sea "Aprobado".
-- **CA4 - Confirmación Proactiva:** Tras realizar el pago exitoso en el navegador, el usuario debe recibir un mensaje automático en Telegram por parte del asistente confirmando el éxito de la operación, sin necesidad de que el usuario envíe un mensaje primero.
+- **CA1 - Generación y Accesibilidad:** El bot debe generar correctamente una URL de pago válida y entregarla en Telegram de forma que el usuario pueda abrirla directamente en su navegador.
+- **CA2 - Integridad de la Cotización:** El checkout de Mercado Pago debe mostrar claramente el concepto (ej. "Seña Reserva - Chamber IA") y el monto exacto calculado previamente.
+- **CA3 - Redirección y Comprobante (Frontend):** Tras completar el pago, el usuario debe ser redirigido automáticamente a la vista de éxito del hotel, donde podrá visualizar la confirmación y descargar su comprobante.
+- **CA4 - Procesamiento y Estado (Webhook):** El endpoint debe validar los eventos entrantes y actualizar la reserva en la base de datos únicamente a "Confirmada" cuando el estado del pago sea "Aprobado", evitando peticiones falsas o doble reserva.
+- **CA5 - Confirmación Proactiva:** Tras realizar el pago exitoso, el usuario debe recibir un mensaje automático del asistente confirmando el éxito de la reserva, en paralelo a la vista del navegador.
+- **CA6 - Contingencia de API:** Si la API de Mercado Pago no responde al intentar generar el link, el bot debe informar amablemente que hubo un problema técnico y sugerir intentar más tarde.
