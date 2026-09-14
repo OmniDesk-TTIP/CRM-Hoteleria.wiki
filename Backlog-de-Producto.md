@@ -127,3 +127,33 @@
 - **CA4 - Procesamiento y Estado (Webhook):** El endpoint debe validar los eventos entrantes y actualizar la reserva en la base de datos únicamente a "Confirmada" cuando el estado del pago sea "Aprobado", evitando peticiones falsas o doble reserva.
 - **CA5 - Confirmación Proactiva:** Tras realizar el pago exitoso, el usuario debe recibir un mensaje automático del asistente confirmando el éxito de la reserva, en paralelo a la vista del navegador.
 - **CA6 - Contingencia de API:** Si la API de Mercado Pago no responde al intentar generar el link, el bot debe informar amablemente que hubo un problema técnico y sugerir intentar más tarde.
+
+# US-5: Gestión de reservas en el panel de administración
+
+## 📖 Descripción
+> **Como** administrador del hotel,
+> **quiero** visualizar, crear manualmente, editar y eliminar/cancelar reservas desde el panel centralizado,
+> **para** mantener el control total de la ocupación, gestionar reservas telefónicas o presenciales, y corregir eventualidades operativas.
+
+---
+
+## 📋 Subtareas
+
+- [ ] **Backend (Read):** Desarrollar un endpoint GET (`/reservations`) en NestJS con paginación, ordenamiento y filtros (por estado y fecha) consultando a la base de datos en PostgreSQL.
+- [ ] **Backend (Create):** Crear un endpoint POST (`/reservations`) para cargar reservas manuales, validando disponibilidad de la habitación previamente.
+- [ ] **Backend (Update):** Desarrollar un endpoint PATCH/PUT (`/reservations/:id`) para modificar datos de una reserva existente (fechas, cantidad de personas, estado de pago).
+- [ ] **Backend (Delete):** Implementar un endpoint DELETE (`/reservations/:id`) para cancelar o eliminar una reserva (idealmente un *soft delete* o cambio de estado a "Cancelada" para no perder el historial).
+- [ ] **Frontend (Read):** Crear la vista principal con la tabla de reservas en React, incorporando *badges* de estado por color y filtros de búsqueda.
+- [ ] **Frontend (Create/Update):** Desarrollar formularios (modales o vistas dedicadas) para la creación y edición manual de reservas, incluyendo validación de campos obligatorios.
+- [ ] **Frontend (Delete):** Agregar botones de acción en la tabla con modales de confirmación tipo "warning" antes de ejecutar la cancelación/eliminación.
+- [ ] **Seguridad (Fullstack):** Asegurar que todas las rutas del frontend y los endpoints del backend estén protegidos exclusivamente para el rol `Administrador`.
+
+---
+
+## ✅ Criterios de Aceptación
+
+- **CA1 - Visualización y Filtrado:** El panel debe cargar el listado histórico y activo de reservas, permitiendo filtrar correctamente por estado (Pendiente, Confirmada, Cancelada) y rango de fechas.
+- **CA2 - Creación Manual (Bypass de IA):** El administrador debe poder registrar una reserva sin requerir interacción de Telegram ni pago de Mercado Pago, asignando el estado inicial manualmente.
+- **CA3 - Prevención de Conflictos (Update/Create):** Al crear o editar las fechas/habitación de una reserva, el sistema debe consultar la disponibilidad en PostgreSQL; si la habitación ya está ocupada para esas fechas, debe bloquear la acción y mostrar un mensaje de error claro en el frontend.
+- **CA4 - Trazabilidad (Origen):** El sistema debe poder diferenciar visualmente en la tabla qué reservas fueron generadas automáticamente por "Chamber" (Bot) y cuáles fueron cargadas de forma "Manual" por un administrador.
+- **CA5 - Cancelación Segura:** Al eliminar o cancelar una reserva, la habitación debe quedar inmediatamente liberada y disponible para nuevas consultas de disponibilidad (tanto para el bot como para carga manual). El sistema debe pedir una doble confirmación en pantalla antes de ejecutar esta acción.
