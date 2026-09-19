@@ -185,3 +185,29 @@
 - **CA2 - Prevención de Duplicados:** El sistema (tanto en front como en back) debe arrojar un error claro si se intenta crear una habitación con un número o identificador que ya existe.
 - **CA3 - Baja Segura (Soft Delete):** Al "eliminar" una habitación, el sistema no debe borrar el registro físicamente de la base de datos (para no romper las reservas asociadas a ella en el pasado), sino que debe cambiar su estado a inactiva/deshabilitada.
 - **CA4 - Reflejo en el Bot:** Si el administrador cambia el precio base de una habitación o la deshabilita en el panel, Chamber debe utilizar inmediatamente el nuevo valor o dejar de ofrecerla en la próxima cotización que solicite un huésped en Telegram, sin necesidad de reiniciar el servidor.
+
+# US-7: Sugerencia proactiva de fechas alternativas por el bot
+
+## 📖 Descripción
+> **Como** huésped,
+> **quiero** que el asistente me ofrezca fechas cercanas disponibles si mi solicitud original está ocupada,
+> **para** poder ajustar mi viaje y concretar la estadía sin tener que adivinar o consultar múltiples veces.
+
+---
+
+## 📋 Subtareas
+
+- [ ] **Backend (Consultas SQL):** Desarrollar un algoritmo o query en el servicio de disponibilidad que, al no encontrar la fecha exacta, busque bloques de noches libres (iguales a la cantidad solicitada) hacia atrás y hacia adelante de la fecha original (ej. margen de +/- 7 días).
+- [ ] **Backend (Lógica):** Limitar la cantidad de alternativas que retorna el servicio (ej. devolver un máximo de 2 o 3 opciones más cercanas) para no sobrecargar el prompt ni abrumar al usuario.
+- [ ] **IA / Flujo (System Prompt):** Ajustar las instrucciones de Gemini para que sepa interpretar este escenario: si recibe "disponibilidad: false" pero viene acompañado de un array de "alternativas", debe cambiar su tono a uno empático y ofrecer esas fechas.
+- [ ] **Testing:** Escribir tests unitarios específicamente para el motor de sugerencias (ej. verificar que si pido 3 noches el 15/10, y está lleno, me ofrezca del 12/10 al 15/10 o del 18/10 al 21/10 si están libres).
+
+---
+
+## ✅ Criterios de Aceptación
+
+- **CA1 - Gatillo de Sugerencias:** El sistema debe disparar la búsqueda de alternativas de fechas únicamente cuando la habitación solicitada (o cualquier habitación que cumpla con la cantidad de personas) no tenga disponibilidad en la fecha exacta requerida por el huésped.
+- **CA2 - Coherencia del Bloque:** Las fechas sugeridas deben respetar estrictamente la cantidad de noches que el usuario quería originalmente. (Si pidió un fin de semana de 2 noches, no se le debe sugerir solo 1 noche suelta).
+- **CA3 - Límite de Búsqueda:** La búsqueda de disponibilidad alternativa debe estar acotada a un rango razonable (ej. hasta 14 días antes o después de la fecha original) para mantener la eficiencia de la base de datos.
+- **CA4 - Tono y Comunicación:** Chamber no debe responder con un mensaje seco de error. Debe formular una respuesta cordial, por ejemplo: *"Lamentablemente no tengo disponibilidad para el 15 de Octubre, pero si tienes flexibilidad, puedo ofrecerte la misma habitación del 18 al 20 de Octubre. ¿Te serviría alguna de estas opciones?"*
+- **CA5 - Continuidad del Flujo:** Si el usuario acepta una de las fechas sugeridas, el bot debe ser capaz de continuar el flujo normal hacia la cotización (US-5) y el pago (US-4) sin obligarlo a empezar la conversación desde cero.
