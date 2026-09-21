@@ -211,3 +211,33 @@
 - **CA3 - Límite de Búsqueda:** La búsqueda de disponibilidad alternativa debe estar acotada a un rango razonable (ej. hasta 14 días antes o después de la fecha original) para mantener la eficiencia de la base de datos.
 - **CA4 - Tono y Comunicación:** Chamber no debe responder con un mensaje seco de error. Debe formular una respuesta cordial, por ejemplo: *"Lamentablemente no tengo disponibilidad para el 15 de Octubre, pero si tienes flexibilidad, puedo ofrecerte la misma habitación del 18 al 20 de Octubre. ¿Te serviría alguna de estas opciones?"*
 - **CA5 - Continuidad del Flujo:** Si el usuario acepta una de las fechas sugeridas, el bot debe ser capaz de continuar el flujo normal hacia la cotización (US-5) y el pago (US-4) sin obligarlo a empezar la conversación desde cero.
+
+# US-8: Intervención manual y derivación a operador humano (Handover)
+
+## 📖 Descripción
+> **Como** huésped,
+> **quiero** poder solicitar asistencia humana cuando el bot no comprenda mi solicitud o tenga un requerimiento especial,
+> **para** recibir atención personalizada por parte del hotel sin tener que cambiar de aplicación.
+> 
+> *(Adicional: **Como** administrador, **quiero** poder visualizar los chats activos y tomar el control de la conversación desde el panel, **para** asistir al huésped directamente).*
+
+---
+
+## 📋 Subtareas
+
+- [ ] **Backend (Estado de Sesión):** Agregar un campo de estado en la base de datos para la sesión del chat del usuario (ej. `isBotMuted` o `chatStatus: 'BOT' | 'HUMAN'`).
+- [ ] **IA / Flujo (Detección de Intención):** Configurar el prompt o la lógica del orquestador para detectar frases como "hablar con un humano", "recepcionista", o detectar si la IA falla repetidas veces en entender al usuario (Fallback prolongado).
+- [ ] **Backend (Lógica de Muteo):** Modificar el webhook de entrada de Telegram para que, si el chat está en estado `HUMAN`, el mensaje entrante se guarde en la base de datos pero **NO** se envíe a Gemini.
+- [ ] **Backend (Mensajería Manual):** Crear un endpoint POST (`/chats/:chatId/messages`) para que el administrador pueda enviar un mensaje de texto desde el panel de NestJS hacia la API de Telegram del huésped.
+- [ ] **Frontend (Live Chat):** Crear una vista de "Mensajes/Chat" en el panel de React que consuma el historial de la conversación, permitiendo al administrador leer qué habló el bot con el huésped.
+- [ ] **Frontend (Controles de Intervención):** Implementar un botón tipo *Toggle* en la vista de chat del administrador para "Tomar el control" (silencia al bot) y "Cerrar ticket / Devolver al bot" (reactiva a Chamber).
+
+---
+
+## ✅ Criterios de Aceptación
+
+- **CA1 - Derivación Automática:** Si el huésped solicita explícitamente hablar con un humano, Chamber debe responder con un mensaje de transición (ej. *"Te pondré en contacto con un recepcionista, aguarda un momento por favor"*) y cambiar automáticamente el estado de la sesión para silenciarse.
+- **CA2 - Aislamiento del Bot (Mute):** Mientras la conversación esté en modo "Humano", el bot no debe procesar ni intentar responder a ningún mensaje que envíe el huésped, evitando pisarse con las respuestas del administrador.
+- **CA3 - Interfaz de Operador:** El administrador debe poder entrar al panel (React), ver el historial completo de la conversación entre el huésped y el bot (para tener contexto), y escribir un mensaje que llegará al Telegram del usuario.
+- **CA4 - Reactivación del Bot:** Una vez resuelta la consulta manual, el administrador debe poder hacer clic en "Devolver al asistente" en el panel. El sistema debe notificar al usuario (ej. *"El operador ha cerrado la consulta, Chamber vuelve a estar a tu disposición"*) y el bot debe volver a responder los mensajes siguientes.
+- **CA5 - Notificación de Espera:** (Opcional/Ideal) Si un usuario pide hablar con un humano fuera del horario de atención de la recepción (si lo hubiera), el bot debe advertirle que el personal le responderá a primera hora del día siguiente.
