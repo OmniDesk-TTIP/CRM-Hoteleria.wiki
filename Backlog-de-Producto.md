@@ -242,6 +242,33 @@
 - **CA4 - Reactivación del Bot:** Una vez resuelta la consulta manual, el administrador debe poder hacer clic en "Devolver al asistente" en el panel. El sistema debe notificar al usuario (ej. *"El operador ha cerrado la consulta, Chamber vuelve a estar a tu disposición"*) y el bot debe volver a responder los mensajes siguientes.
 - **CA5 - Notificación de Espera:** (Opcional/Ideal) Si un usuario pide hablar con un humano fuera del horario de atención de la recepción (si lo hubiera), el bot debe advertirle que el personal le responderá a primera hora del día siguiente.
 
+# US-9: Panel de Control Operativo (Dashboard Home)
+
+## 📖 Descripción
+> **Como** administrador o personal de recepción,
+> **quiero** visualizar un panel principal ("Home") que consolide alertas de atención inmediata, el mapa visual de ocupación y los próximos ingresos,
+> **para** gestionar la operación diaria del hotel de un solo vistazo sin tener que navegar por múltiples pantallas.
+
+---
+
+## 📋 Subtareas
+
+- [ ] **Backend (Agregación de Alertas):** Crear un endpoint que devuelva los contadores en tiempo real para la sección "Requiere atención" (ej. chats en estado `HUMAN`, reservas en estado `PENDING`, y check-ins cuya fecha de inicio sea igual a `HOY`).
+- [ ] **Backend (Matriz de Ocupación):** Desarrollar un servicio que construya la matriz temporal de los próximos 14 días, cruzando el inventario de habitaciones con las fechas de las reservas activas para determinar qué bloque está libre u ocupado.
+- [ ] **Backend (KPIs Financieros):** Crear las consultas SQL para la sección "Ingresos", calculando la suma de pagos del mes en curso, la tarifa promedio por noche y el porcentaje de ocupación mensual.
+- [ ] **Frontend (Maquetado Grid):** Diseñar el layout base en React dividiendo la pantalla en las 4 tarjetas principales respetando la paleta de colores corporativa (Dark theme).
+- [ ] **Frontend (Componente Heatmap):** Desarrollar el calendario visual interactivo ("Ocupación próximos 14 días") aplicando el código de colores estipulado (Amarillo sólido: Confirmada, Rayado: Pendiente, Libre, Rojo: Mantenimiento).
+- [ ] **Frontend (Navegación Rápida):** Configurar los botones de acción ("Atender", "Ver chats", "Revisar", "Ver llegadas", "Ver todas") para que redirijan dinámicamente a las vistas correspondientes aplicando los filtros necesarios.
+
+---
+
+## ✅ Criterios de Aceptación
+
+- **CA1 - Alertas Interactivas (Call to Action):** La tarjeta de "Requiere atención" debe mostrar conteos reales actualizados. Al hacer clic en los botones de acción (ej. "Revisar" en Pendientes de Pago), el sistema debe redirigir a la vista de Reservas filtrando automáticamente por ese estado.
+- **CA2 - Mapa de Ocupación a 14 días:** La grilla visual debe representar fielmente la disponibilidad real. Las celdas deben coincidir exactamente con las fechas de reserva y reflejar el estado correcto (Confirmada, Pendiente o Libre) para cada número de habitación de la lista lateral.
+- **CA3 - Detalle de Próximos Check-ins:** La lista inferior izquierda debe mostrar las llegadas inminentes, indicando claramente el nombre del huésped, las fechas, la habitación asignada y un *badge* visual si la reserva fue originada por la IA (ej. etiqueta "• Chamber (Bot)").
+- **CA4 - Indicadores Financieros y Rendimiento:** La tarjeta de "Ingresos" debe calcular con precisión los montos recaudados en el mes actual y la tasa de ocupación (noches vendidas sobre total de noches disponibles), formateando los valores en moneda local ($).
+
 # US-10: Dashboard de Métricas y Rendimiento del Bot
 
 ## 📖 Descripción
