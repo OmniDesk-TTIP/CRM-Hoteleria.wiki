@@ -241,3 +241,32 @@
 - **CA3 - Interfaz de Operador:** El administrador debe poder entrar al panel (React), ver el historial completo de la conversación entre el huésped y el bot (para tener contexto), y escribir un mensaje que llegará al Telegram del usuario.
 - **CA4 - Reactivación del Bot:** Una vez resuelta la consulta manual, el administrador debe poder hacer clic en "Devolver al asistente" en el panel. El sistema debe notificar al usuario (ej. *"El operador ha cerrado la consulta, Chamber vuelve a estar a tu disposición"*) y el bot debe volver a responder los mensajes siguientes.
 - **CA5 - Notificación de Espera:** (Opcional/Ideal) Si un usuario pide hablar con un humano fuera del horario de atención de la recepción (si lo hubiera), el bot debe advertirle que el personal le responderá a primera hora del día siguiente.
+
+# US-10: Dashboard de Métricas y Rendimiento del Bot
+
+## 📖 Descripción
+> **Como** administrador del hotel,
+> **quiero** visualizar un panel principal con estadísticas sobre la interacción de los huéspedes y las ventas del bot,
+> **para** medir el impacto de la automatización en los ingresos y evaluar la carga de trabajo de la recepción.
+
+---
+
+## 📋 Subtareas
+
+- [ ] **Backend (Consultas de Agregación):** Crear un endpoint `GET /statistics` en NestJS que ejecute consultas SQL agrupadas (COUNT, SUM, GROUP BY) para obtener los KPIs del hotel.
+- [ ] **Backend (Métricas de Ventas):** Calcular el porcentaje y la cantidad de reservas confirmadas según su origen (`origin = 'TELEGRAM_BOT'` vs `'MANUAL'`).
+- [ ] **Backend (Métricas de Atención):** Calcular la "Tasa de Derivación" contando el total de sesiones de Telegram vs. las sesiones que pasaron al estado `HUMAN`.
+- [ ] **Backend (Métricas Financieras):** Sumar el total de pagos acreditados originados por los links de Mercado Pago generados automáticamente.
+- [ ] **Frontend (Vista Dashboard):** Crear la pantalla de "Inicio/Dashboard" en React como la vista por defecto al iniciar sesión.
+- [ ] **Frontend (Componentes Visuales):** Implementar tarjetas de resumen (KPI Cards) para los números grandes y, opcionalmente, integrar una librería ligera (como Recharts o Chart.js) para mostrar un gráfico de torta (Bot vs Manual).
+- [ ] **Frontend (Filtros de Tiempo):** Agregar un selector para que el administrador pueda ver las métricas de "Este mes", "Últimos 7 días" o "Histórico".
+
+---
+
+## ✅ Criterios de Aceptación
+
+- **CA1 - Tasa de Ventas (Conversión):** El panel debe mostrar claramente qué porcentaje del total de reservas del mes fueron cerradas y pagadas de forma autónoma por Chamber.
+- **CA2 - Tasa de Intervención (Handover):** Se debe visualizar un indicador que muestre cuántas conversaciones requirieron que un operador humano tome el control, permitiendo evaluar si la IA está resolviendo la mayoría de las dudas.
+- **CA3 - Ingresos Generados:** El dashboard debe mostrar el monto total recaudado de manera automatizada (mediante la integración con Mercado Pago) para evidenciar el retorno de inversión del bot.
+- **CA4 - Filtros Temporales:** Al cambiar el filtro de fecha (ej. de "Histórico" a "Últimos 7 días"), los números de las tarjetas deben actualizarse dinámicamente llamando al endpoint correspondiente con parámetros de consulta (`query params`).
+- **CA5 - Seguridad:** Al igual que el resto de los módulos de gestión, la información de este dashboard debe estar protegida y solo ser visible por un usuario autenticado con rol de Administrador.
