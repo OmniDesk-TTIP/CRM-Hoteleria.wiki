@@ -1,6 +1,6 @@
 ## Diagrama de arquitectura — Resolver dudas frecuentes mediante chat
 
-<img width="2327" height="2664" alt="diagrama" src="https://github.com/user-attachments/assets/80771b0a-0713-4644-af7c-18ed68d4c12b" />
+<img width="100%" alt="diagrama" src="https://github.com/user-attachments/assets/80771b0a-0713-4644-af7c-18ed68d4c12b" />
 
 ## Componentes del diagrama
 
