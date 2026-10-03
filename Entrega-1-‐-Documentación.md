@@ -33,19 +33,6 @@ Sobre las bases de la POC, se implementaron las siguientes funcionalidades:
 
 ---
 
-## 📋 Subtareas
-
-- [ ] **Backend (Read):** Desarrollar un endpoint GET (`/reservations`) en NestJS con paginación, ordenamiento y filtros (por estado y fecha) consultando a la base de datos en PostgreSQL.
-- [ ] **Backend (Create):** Crear un endpoint POST (`/reservations`) para cargar reservas manuales, validando disponibilidad de la habitación previamente.
-- [ ] **Backend (Update):** Desarrollar un endpoint PATCH/PUT (`/reservations/:id`) para modificar datos de una reserva existente (fechas, cantidad de personas, estado de pago).
-- [ ] **Backend (Delete):** Implementar un endpoint DELETE (`/reservations/:id`) para cancelar o eliminar una reserva (idealmente un *soft delete* o cambio de estado a "Cancelada" para no perder el historial).
-- [ ] **Frontend (Read):** Crear la vista principal con la tabla de reservas en React, incorporando *badges* de estado por color y filtros de búsqueda.
-- [ ] **Frontend (Create/Update):** Desarrollar formularios (modales o vistas dedicadas) para la creación y edición manual de reservas, incluyendo validación de campos obligatorios.
-- [ ] **Frontend (Delete):** Agregar botones de acción en la tabla con modales de confirmación tipo "warning" antes de ejecutar la cancelación/eliminación.
-- [ ] **Seguridad (Fullstack):** Asegurar que todas las rutas del frontend y los endpoints del backend estén protegidos exclusivamente para el rol `Administrador`.
-
----
-
 ## ✅ Criterios de Aceptación
 
 - **CA1 - Visualización y Filtrado:** El panel debe cargar el listado histórico y activo de reservas, permitiendo filtrar correctamente por estado (Pendiente, Confirmada, Cancelada) y rango de fechas.
@@ -63,18 +50,6 @@ Sobre las bases de la POC, se implementaron las siguientes funcionalidades:
 
 ---
 
-## 📋 Subtareas
-
-- [ ] **Backend (Entidad):** Crear el modelo/entidad de `Room` en PostgreSQL definiendo campos clave: número/nombre, tipo (Doble, Suite, etc.), capacidad máxima, precio base (`basePrice`) y estado (`isActive`).
-- [ ] **Backend (Endpoints):** Desarrollar los endpoints del CRUD en NestJS (`GET`, `POST`, `PATCH`, `DELETE` sobre `/rooms`).
-- [ ] **Backend (Lógica de Negocio):** Implementar validaciones en la creación para evitar números de habitación duplicados y asegurar que los precios sean valores positivos.
-- [ ] **Backend (Seguridad):** Proteger todos los endpoints del controlador de habitaciones con el *AuthGuard* para que solo acceda el administrador.
-- [ ] **Frontend (Read):** Diseñar y maquetar la vista de "Inventario" en React, mostrando una tabla o grilla con todas las habitaciones y sus características.
-- [ ] **Frontend (Create/Update):** Crear el formulario (modal o página) para cargar nuevas habitaciones o actualizar los precios de las existentes.
-- [ ] **IA / Backend (Integración):** Actualizar el servicio de disponibilidad para que Chamber consulte únicamente las habitaciones donde `isActive` sea `true`.
-
----
-
 ## ✅ Criterios de Aceptación
 
 - **CA1 - Visualización Completa:** El panel debe mostrar todo el inventario de habitaciones con sus respectivos precios, capacidades y estados actuales.
@@ -88,15 +63,6 @@ Sobre las bases de la POC, se implementaron las siguientes funcionalidades:
 > **Como** huésped,
 > **quiero** que el asistente me ofrezca fechas cercanas disponibles si mi solicitud original está ocupada,
 > **para** poder ajustar mi viaje y concretar la estadía sin tener que adivinar o consultar múltiples veces.
-
----
-
-## 📋 Subtareas
-
-- [ ] **Backend (Consultas SQL):** Desarrollar un algoritmo o query en el servicio de disponibilidad que, al no encontrar la fecha exacta, busque bloques de noches libres (iguales a la cantidad solicitada) hacia atrás y hacia adelante de la fecha original (ej. margen de +/- 7 días).
-- [ ] **Backend (Lógica):** Limitar la cantidad de alternativas que retorna el servicio (ej. devolver un máximo de 2 o 3 opciones más cercanas) para no sobrecargar el prompt ni abrumar al usuario.
-- [ ] **IA / Flujo (System Prompt):** Ajustar las instrucciones de Gemini para que sepa interpretar este escenario: si recibe "disponibilidad: false" pero viene acompañado de un array de "alternativas", debe cambiar su tono a uno empático y ofrecer esas fechas.
-- [ ] **Testing:** Escribir tests unitarios específicamente para el motor de sugerencias (ej. verificar que si pido 3 noches el 15/10, y está lleno, me ofrezca del 12/10 al 15/10 o del 18/10 al 21/10 si están libres).
 
 ---
 
@@ -119,17 +85,6 @@ Sobre las bases de la POC, se implementaron las siguientes funcionalidades:
 
 ---
 
-## 📋 Subtareas
-
-- [ ] **Backend (Estado de Sesión):** Agregar un campo de estado en la base de datos para la sesión del chat del usuario (ej. `isBotMuted` o `chatStatus: 'BOT' | 'HUMAN'`).
-- [ ] **IA / Flujo (Detección de Intención):** Configurar el prompt o la lógica del orquestador para detectar frases como "hablar con un humano", "recepcionista", o detectar si la IA falla repetidas veces en entender al usuario (Fallback prolongado).
-- [ ] **Backend (Lógica de Muteo):** Modificar el webhook de entrada de Telegram para que, si el chat está en estado `HUMAN`, el mensaje entrante se guarde en la base de datos pero **NO** se envíe a Gemini.
-- [ ] **Backend (Mensajería Manual):** Crear un endpoint POST (`/chats/:chatId/messages`) para que el administrador pueda enviar un mensaje de texto desde el panel de NestJS hacia la API de Telegram del huésped.
-- [ ] **Frontend (Live Chat):** Crear una vista de "Mensajes/Chat" en el panel de React que consuma el historial de la conversación, permitiendo al administrador leer qué habló el bot con el huésped.
-- [ ] **Frontend (Controles de Intervención):** Implementar un botón tipo *Toggle* en la vista de chat del administrador para "Tomar el control" (silencia al bot) y "Cerrar ticket / Devolver al bot" (reactiva a Chamber).
-
----
-
 ## ✅ Criterios de Aceptación
 
 - **CA1 - Derivación Automática:** Si el huésped solicita explícitamente hablar con un humano, Chamber debe responder con un mensaje de transición (ej. *"Te pondré en contacto con un recepcionista, aguarda un momento por favor"*) y cambiar automáticamente el estado de la sesión para silenciarse.
@@ -147,17 +102,6 @@ Sobre las bases de la POC, se implementaron las siguientes funcionalidades:
 
 ---
 
-## 📋 Subtareas
-
-- [ ] **Backend (Agregación de Alertas):** Crear un endpoint que devuelva los contadores en tiempo real para la sección "Requiere atención" (ej. chats en estado `HUMAN`, reservas en estado `PENDING`, y check-ins cuya fecha de inicio sea igual a `HOY`).
-- [ ] **Backend (Matriz de Ocupación):** Desarrollar un servicio que construya la matriz temporal de los próximos 14 días, cruzando el inventario de habitaciones con las fechas de las reservas activas para determinar qué bloque está libre u ocupado.
-- [ ] **Backend (KPIs Financieros):** Crear las consultas SQL para la sección "Ingresos", calculando la suma de pagos del mes en curso, la tarifa promedio por noche y el porcentaje de ocupación mensual.
-- [ ] **Frontend (Maquetado Grid):** Diseñar el layout base en React dividiendo la pantalla en las 4 tarjetas principales respetando la paleta de colores corporativa (Dark theme).
-- [ ] **Frontend (Componente Heatmap):** Desarrollar el calendario visual interactivo ("Ocupación próximos 14 días") aplicando el código de colores estipulado (Amarillo sólido: Confirmada, Rayado: Pendiente, Libre, Rojo: Mantenimiento).
-- [ ] **Frontend (Navegación Rápida):** Configurar los botones de acción ("Atender", "Ver chats", "Revisar", "Ver llegadas", "Ver todas") para que redirijan dinámicamente a las vistas correspondientes aplicando los filtros necesarios.
-
----
-
 ## ✅ Criterios de Aceptación
 
 - **CA1 - Alertas Interactivas (Call to Action):** La tarjeta de "Requiere atención" debe mostrar conteos reales actualizados. Al hacer clic en los botones de acción (ej. "Revisar" en Pendientes de Pago), el sistema debe redirigir a la vista de Reservas filtrando automáticamente por ese estado.
@@ -171,18 +115,6 @@ Sobre las bases de la POC, se implementaron las siguientes funcionalidades:
 > **Como** administrador del hotel,
 > **quiero** visualizar un panel principal con estadísticas sobre la interacción de los huéspedes y las ventas del bot,
 > **para** medir el impacto de la automatización en los ingresos y evaluar la carga de trabajo de la recepción.
-
----
-
-## 📋 Subtareas
-
-- [ ] **Backend (Consultas de Agregación):** Crear un endpoint `GET /statistics` en NestJS que ejecute consultas SQL agrupadas (COUNT, SUM, GROUP BY) para obtener los KPIs del hotel.
-- [ ] **Backend (Métricas de Ventas):** Calcular el porcentaje y la cantidad de reservas confirmadas según su origen (`origin = 'TELEGRAM_BOT'` vs `'MANUAL'`).
-- [ ] **Backend (Métricas de Atención):** Calcular la "Tasa de Derivación" contando el total de sesiones de Telegram vs. las sesiones que pasaron al estado `HUMAN`.
-- [ ] **Backend (Métricas Financieras):** Sumar el total de pagos acreditados originados por los links de Mercado Pago generados automáticamente.
-- [ ] **Frontend (Vista Dashboard):** Crear la pantalla de "Inicio/Dashboard" en React como la vista por defecto al iniciar sesión.
-- [ ] **Frontend (Componentes Visuales):** Implementar tarjetas de resumen (KPI Cards) para los números grandes y, opcionalmente, integrar una librería ligera (como Recharts o Chart.js) para mostrar un gráfico de torta (Bot vs Manual).
-- [ ] **Frontend (Filtros de Tiempo):** Agregar un selector para que el administrador pueda ver las métricas de "Este mes", "Últimos 7 días" o "Histórico".
 
 ---
 
