@@ -27,16 +27,6 @@ Durante esta fase inicial, se sentaron las bases arquitectónicas y se implement
 
 ---
 
-## 📋 Subtareas
-
-- [ ] Registrar el bot en Telegram y configurar los tokens en las variables de entorno.
-- [ ] **Backend:** Ingesta de la Base de Conocimiento. Cargar y estructurar las reglas del hotel (políticas, horarios de check-in/out, servicios, Wi-Fi) en el contexto del modelo, mediante la configuración de un servicio RAG (*Retrieval-Augmented Generation*) con embeddings.
-- [ ] **Backend:** Desarrollar método para recibir los mensajes entrantes (configurar el webhook de Telegram).
-- [ ] **Backend:** Conectar la respuesta de la IA con la API de envío de mensajes de Telegram.
-- [ ] **Testing:** Tests unitarios para el servicio del bot (mockeando las peticiones entrantes de Telegram como las respuestas de la IA).
-
----
-
 ## ✅ Criterios de Aceptación
 
 - **CA1 - Identidad y Disponibilidad:** El bot debe estar integrado correctamente en Telegram, presentarse formalmente como "Chamber" (el conserje digital impulsado por IA) y responder de manera continua (24/7).
@@ -74,17 +64,6 @@ Durante esta fase inicial, se sentaron las bases arquitectónicas y se implement
 
 ---
 
-## 📋 Subtareas
-
-- [ ] **Backend:** Crear el modelo SQL (entidades) para Habitaciones y Disponibilidad.
-- [ ] **Backend:** Persistencia en SQL de la conversación con el cliente/huésped.
-- [ ] **IA / Flujo:** Desarrollar el flujo conversacional en Telegram para capturar de forma ordenada: Fecha Desde, Fecha Hasta y Tipo de Servicio (Doble, Triple, etc.).
-- [ ] **Backend:** Chequeo de disponibilidad en base de datos SQL.
-- [ ] **Backend:** Persistencia de reserva en DB.
-- [ ] **Testing:** Testeo de la lógica de disponibilidad.
-
----
-
 ## ✅ Criterios de Aceptación
 
 - **CA1 - Comprensión y Consulta:** El bot logra extraer correctamente las fechas y preferencias del lenguaje natural del usuario, consulta la base de datos SQL y responde con las opciones de habitaciones disponibles.
@@ -97,15 +76,6 @@ Durante esta fase inicial, se sentaron las bases arquitectónicas y se implement
 > **Como** futuro huésped,
 > **quiero** obtener la cotización detallada de mis preferencias de estadía,
 > **para** conocer el costo total, la seña y poder confirmar mi reserva.
-
----
-
-## 📋 Subtareas
-
-- [ ] **Backend:** Crear un `ReservationService` que reciba las fechas y el `basePrice` de la habitación, y calcule la cantidad de noches reales, el precio total y el monto exacto de la seña.
-- [ ] **Backend / Integración:** Preparar el formato de salida numérico del servicio para que sea directamente compatible con la futura generación de la preferencia de pago en el sandbox de Mercado Pago.
-- [ ] **IA / Flujo:** Actualizar el orquestador para que inyecte el resultado del `ReservationService` en el prompt de Gemini, logrando que "Chamber" comunique el precio de forma natural dentro de la conversación en Telegram.
-- [ ] **Testing:** Escribir tests unitarios exclusivos para el `ReservationService`, verificando casos especiales (ej. cálculo correcto de noches si el check-in y check-out cruzan de mes o año).
 
 ---
 
@@ -123,19 +93,6 @@ Durante esta fase inicial, se sentaron las bases arquitectónicas y se implement
 > **Como** huésped,
 > **quiero** recibir un link de pago seguro para abonar la seña de mi estadía y obtener una confirmación automática en Telegram,
 > **para** completar mi transacción fácilmente y tener la seguridad absoluta de que mi reserva quedó registrada.
-
----
-
-## 📋 Subtareas
-
-- [ ] **Backend:** Configurar el SDK de Mercado Pago y las variables de entorno (exclusivamente credenciales de Sandbox).
-- [ ] **Backend:** Crear un servicio en NestJS para estructurar y solicitar la creación de la `Preference` (mapeando monto, moneda y título de la cotización).
-- [ ] **Backend:** Configurar las `back_urls` en la preferencia de pago para que Mercado Pago redirija al usuario a la aplicación frontend una vez finalizada la transacción.
-- [ ] **Frontend:** Desarrollar una vista de "Pago Exitoso" que reciba la redirección, muestre un mensaje de confirmación visual y ofrezca un botón para descargar el comprobante de la reserva.
-- [ ] **IA / Flujo:** Conectar la confirmación previa del huésped para que Chamber solicite el `init_point` y lo envíe en un formato amigable (ej. botón inline en Telegram).
-- [ ] **Backend:** Desarrollar un endpoint público (Webhook IPN) para recibir las notificaciones de cambio de estado desde Mercado Pago.
-- [ ] **Backend:** Implementar la lógica para actualizar el estado de la reserva en la base de datos SQL (de "Pendiente" a "Confirmada") al recibir un webhook de pago `approved`.
-- [ ] **IA / Flujo:** Desarrollar la lógica para emitir un mensaje proactivo hacia el `chat_id` del usuario confirmando el éxito de la operación.
 
 ---
 
