@@ -29,31 +29,9 @@ Durante esta fase inicial, se sentaron las bases arquitectónicas y se implement
 
 ## ✅ Criterios de Aceptación
 
-- **CA1 - Identidad y Disponibilidad:** El bot debe estar integrado correctamente en Telegram, presentarse formalmente como "Chamber" (el conserje digital impulsado por IA) y responder de manera continua (24/7).
+- **CA1 - Respuesta a consultas frecuentes:** El bot, integrado en Telegram, se presenta como "Chamber" (el conserje digital impulsado por IA) y responde las 24 hs con información correcta y precisa sobre el hotel: horarios de check-in y check-out, gastronomía, instalaciones y conectividad (Wi-Fi, estacionamiento, piscina, gimnasio), políticas (no fumar, mascotas, cancelaciones), ubicación y traslados.
 
-- **CA2 - Consultas sobre Horarios de Estadía:** Cuando un usuario pregunte sobre ingresos o salidas, Chamber debe responder utilizando los siguientes parámetros exactos:
-  - **Check-in:** a partir de las 13:00 hs.
-  - **Check-out:** hasta las 11:00 hs.
-
-- **CA3 - Consultas sobre Gastronomía:** Chamber debe informar correctamente sobre las opciones de comida basándose en estas reglas:
-  - **Desayuno buffet incluido:** Lun-Vie (07:00 a 10:00) y Fines de semana/Feriados (07:30 a 11:00) en planta baja.
-  - **Restaurante a la carta:** 12:30 a 23:00 hs (con opciones infantiles, celíacas y vegetarianas).
-  - **Room Service:** 24 hs (con menú nocturno limitado de 23:00 a 06:00).
-
-- **CA4 - Consultas sobre Instalaciones y Conectividad:** El asistente debe proveer información precisa sobre:
-  - **Wi-Fi:** Gratis, Chamber debe informar cuál es la red Wi-Fi con su respectiva clave.
-  - **Estacionamiento:** Gratuito y sin necesidad de reserva.
-  - **Piscina y Gimnasio:** En planta baja, abiertos de 08:00 a 22:00 hs.
-
-- **CA5 - Consultas sobre Políticas del Hotel:** Ante preguntas sobre normas, Chamber debe advertir sobre:
-  - Estricta política de "No Fumar" con multa de 150 USD por infracción.
-  - **Mascotas:** Pet Friendly.
-  - **Cancelaciones:** Gratis hasta 48 horas antes del check-in; luego se cobra la primera noche.
-
-- **CA6 - Consultas sobre Ubicación y Traslados:** Chamber debe indicar que el hotel es céntrico (a 4 cuadras de la plaza principal) y ofrecer la información del transfer al aeropuerto (costo de 35 USD, requiere reserva con 24 hs en recepción).
-
-- **CA7 - Derivación o Fuera de Dominio (Fallback):** Si el usuario hace una consulta que Chamber no puede resolver con la información base, el asistente debe informar que la recepción física está abierta las 24 horas, los 7 días de la semana, con personal bilingüe (español e inglés) dispuesto a ayudarle.
-
+- **CA2 - Si la consulta no puede resolverse con la información disponible, Chamber no inventa datos: responde con un mensaje predeterminado indicando que no cuenta con esa información e informa que la recepción atiende las 24 hs, todos los días, con personal bilingüe.
 
 # US-2: Consultar disponibilidad para hospedarse
 
