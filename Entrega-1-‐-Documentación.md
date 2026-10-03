@@ -93,35 +93,19 @@ Sobre las bases de la POC, se implementaron las siguientes funcionalidades:
 - **CA4 - Reactivación del Bot:** Una vez resuelta la consulta manual, el administrador debe poder hacer clic en "Devolver al asistente" en el panel. El sistema debe notificar al usuario (ej. *"El operador ha cerrado la consulta, Chamber vuelve a estar a tu disposición"*) y el bot debe volver a responder los mensajes siguientes.
 - **CA5 - Notificación de Espera:** (Opcional/Ideal) Si un usuario pide hablar con un humano fuera del horario de atención de la recepción (si lo hubiera), el bot debe advertirle que el personal le responderá a primera hora del día siguiente.
 
-# US-9: Panel de Control Operativo (Dashboard Home)
+# US-9: Paneles de control del hotel (Operativo y Métricas del Bot)
 
 ## 📖 Descripción
 > **Como** administrador o personal de recepción,
-> **quiero** visualizar un panel principal ("Home") que consolide alertas de atención inmediata, el mapa visual de ocupación y los próximos ingresos,
-> **para** gestionar la operación diaria del hotel de un solo vistazo sin tener que navegar por múltiples pantallas.
+> **quiero** contar con un panel operativo ("Home") que consolide las alertas de atención inmediata, la ocupación y los próximos ingresos, y con un panel de métricas que muestre el rendimiento del asistente virtual,
+> **para** gestionar la operación diaria de un solo vistazo y medir el impacto de la automatización en las ventas y en la carga de trabajo de la recepción.
 
 ---
 
 ## ✅ Criterios de Aceptación
 
-- **CA1 - Alertas Interactivas (Call to Action):** La tarjeta de "Requiere atención" debe mostrar conteos reales actualizados. Al hacer clic en los botones de acción (ej. "Revisar" en Pendientes de Pago), el sistema debe redirigir a la vista de Reservas filtrando automáticamente por ese estado.
-- **CA2 - Mapa de Ocupación a 14 días:** La grilla visual debe representar fielmente la disponibilidad real. Las celdas deben coincidir exactamente con las fechas de reserva y reflejar el estado correcto (Confirmada, Pendiente o Libre) para cada número de habitación de la lista lateral.
-- **CA3 - Detalle de Próximos Check-ins:** La lista inferior izquierda debe mostrar las llegadas inminentes, indicando claramente el nombre del huésped, las fechas, la habitación asignada y un *badge* visual si la reserva fue originada por la IA (ej. etiqueta "• Chamber (Bot)").
-- **CA4 - Indicadores Financieros y Rendimiento:** La tarjeta de "Ingresos" debe calcular con precisión los montos recaudados en el mes actual y la tasa de ocupación (noches vendidas sobre total de noches disponibles), formateando los valores en moneda local ($).
+- **CA1 - Panel operativo (Home):** El panel principal muestra datos reales y actualizados de la operación diaria: alertas de atención inmediata con acceso directo a la vista correspondiente ya filtrada (chats derivados, reservas pendientes, check-ins del día), un mapa de ocupación de los próximos 14 días por habitación (confirmada, pendiente o libre), el detalle de los próximos check-ins con una marca cuando la reserva fue generada por Chamber, y los ingresos del mes junto con la tasa de ocupación en moneda local.
 
-# US-10: Dashboard de Métricas y Rendimiento del Bot
+- **CA2 - Métricas del bot:** El panel de métricas muestra el impacto de Chamber: el porcentaje de reservas cerradas y pagadas de forma autónoma por el bot frente a las cargadas manualmente, la tasa de conversaciones derivadas a un operador humano y el monto total cobrado de forma automatizada con Mercado Pago. Los valores se actualizan al cambiar el filtro de período (por ejemplo, "Últimos 7 días" o "Histórico").
 
-## 📖 Descripción
-> **Como** administrador del hotel,
-> **quiero** visualizar un panel principal con estadísticas sobre la interacción de los huéspedes y las ventas del bot,
-> **para** medir el impacto de la automatización en los ingresos y evaluar la carga de trabajo de la recepción.
-
----
-
-## ✅ Criterios de Aceptación
-
-- **CA1 - Tasa de Ventas (Conversión):** El panel debe mostrar claramente qué porcentaje del total de reservas del mes fueron cerradas y pagadas de forma autónoma por Chamber.
-- **CA2 - Tasa de Intervención (Handover):** Se debe visualizar un indicador que muestre cuántas conversaciones requirieron que un operador humano tome el control, permitiendo evaluar si la IA está resolviendo la mayoría de las dudas.
-- **CA3 - Ingresos Generados:** El dashboard debe mostrar el monto total recaudado de manera automatizada (mediante la integración con Mercado Pago) para evidenciar el retorno de inversión del bot.
-- **CA4 - Filtros Temporales:** Al cambiar el filtro de fecha (ej. de "Histórico" a "Últimos 7 días"), los números de las tarjetas deben actualizarse dinámicamente llamando al endpoint correspondiente con parámetros de consulta (`query params`).
-- **CA5 - Seguridad:** Al igual que el resto de los módulos de gestión, la información de este dashboard debe estar protegida y solo ser visible por un usuario autenticado con rol de Administrador.
+- **CA3 - Seguridad:** Ambos paneles solo son accesibles para usuarios autenticados. El panel de métricas es exclusivo del rol Administrador.
