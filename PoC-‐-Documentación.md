@@ -31,7 +31,7 @@ Durante esta fase inicial, se sentaron las bases arquitectónicas y se implement
 
 - **CA1 - Respuesta a consultas frecuentes:** El bot, integrado en Telegram, se presenta como "Chamber" (el conserje digital impulsado por IA) y responde las 24 hs con información correcta y precisa sobre el hotel: horarios de check-in y check-out, gastronomía, instalaciones y conectividad (Wi-Fi, estacionamiento, piscina, gimnasio), políticas (no fumar, mascotas, cancelaciones), ubicación y traslados.
 
-- **CA2 - Si la consulta no puede resolverse con la información disponible, Chamber no inventa datos: responde con un mensaje predeterminado indicando que no cuenta con esa información e informa que la recepción atiende las 24 hs, todos los días, con personal bilingüe.
+- **CA2 - Si la consulta no puede resolverse con la información disponible, Chamber no inventa datos:** responde con un mensaje predeterminado indicando que no cuenta con esa información e informa que la recepción atiende las 24 hs, todos los días, con personal bilingüe.
 
 # US-2: Consultar disponibilidad para hospedarse
 
