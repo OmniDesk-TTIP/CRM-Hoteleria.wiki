@@ -14,12 +14,12 @@ Como administrador del hotel, quiero cargar, visualizar y eliminar documentos (P
 
 ### Criterios de Aceptación:
 
-* CA1 - Carga de archivos: El panel permite subir documentos PDF y TXT mediante una zona de drag & drop (o selector de archivos). Se rechazan con un mensaje claro los formatos no soportados.
-* CA2 - Indicador de procesamiento: Mientras el backend procesa y vectoriza el contenido, la interfaz muestra un indicador de carga y avisa cuando el documento quedó indexado, o si hubo un error.
-* CA3 - Listado de documentos: El panel muestra la lista de documentos actualmente indexados por el sistema de embeddings (nombre, tipo y fecha de carga).
-* CA4 - Eliminación segura: El administrador puede eliminar un documento, previa confirmación en pantalla. Al hacerlo se borran el archivo y sus embeddings de la base de datos, para que el bot no responda con información obsoleta.
-* CA5 - Reflejo en el bot: Una vez indexado (o eliminado) un documento, Chamber usa (o deja de usar) esa información en la siguiente consulta del huésped, sin reiniciar el servidor.
-* CA6 - Seguridad: Solo usuarios autenticados con rol Administrador pueden acceder a esta sección.
+* CA1 - El panel permite subir documentos PDF y TXT mediante una zona de drag & drop (o selector de archivos). Se rechazan con un mensaje claro los formatos no soportados.
+* CA2 - Mientras el backend procesa y vectoriza el contenido, la interfaz muestra un indicador de carga y avisa cuando el documento quedó indexado, o si hubo un error.
+* CA3 - El panel muestra la lista de documentos actualmente indexados por el sistema de embeddings (nombre, tipo y fecha de carga).
+* CA4 - El administrador puede eliminar un documento, previa confirmación en pantalla. Al hacerlo se borran el archivo y sus embeddings de la base de datos, para que el bot no responda con información obsoleta.
+* CA5 - Una vez indexado (o eliminado) un documento, Chamber usa (o deja de usar) esa información en la siguiente consulta del huésped, sin reiniciar el servidor.
+* CA6 - Solo usuarios autenticados con rol Administrador pueden acceder a esta sección.
 
 
 ## US-12: Mejora del ofrecimiento de fechas para evitar huecos de un día
