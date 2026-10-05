@@ -1,4 +1,4 @@
-## Resumen Ejecutivo: Entrega 1
+
 ### Resumen ejecutivo
 En esta entrega el hotel puede "enseñarle" cosas nuevas a Chamber sin tocar código (reglas base cargadas como documentos), que Chamber venda más servicios además de las habitaciones y que el hotel se comunique con sus huéspedes antes, durante y después de la estadía. Además pulimos como el bot ofrece fechas para las reservas y definimos las políticas de cancelación.
 
