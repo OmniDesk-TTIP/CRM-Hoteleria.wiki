@@ -64,18 +64,6 @@ Como huésped, quiero acceder desde Chamber a una página web del hotel donde pu
 * CA6 - La landing es solo informativa. No expone datos de reservas ni de huéspedes, ni permite acciones de administración.
 * CA7 - El link puede abrir directamente la sección pedida (por ejemplo, el menú del restó o la galería del spa).
 
-## US-16: Room service ofrecido por el bot
-
-### Descripción
-Como huésped alojado en el hotel, quiero pedir room service a través de Chamber, para recibir comidas o bebidas en mi habitación sin llamar a recepción.
-
-### Criterios de Aceptación
-* CA1 - El administrador carga y edita los ítems de room service (nombre, descripción, precio, disponibilidad) desde el panel, y el menú se publica en la landing.
-* CA2 - Chamber ofrece el servicio solo a huéspedes con una reserva vigente (en curso) y deriva a la habitación asignada.
-* CA3 - Chamber envía el link al menú de room service. El huésped arma su pedido por conversación y Chamber confirma el detalle y el total antes de registrarlo.
-* CA4 - El pedido queda registrado y visible en el panel con habitación, detalle, horario y estado (Pendiente, En preparación, Entregado).
-* CA5 - Chamber no ofrece ítems deshabilitados y lo comunica con un tono cordial si el huésped los pide.
-
 ## US-17: Ofrecimiento de servicios internos del hotel (Spa y Restaurante)
 ### Descripción:
 Como huésped (con reserva confirmada o alojado), quiero que Chamber me ofrezca los servicios internos del hotel, para conocer la propuesta y reservar un turno o una mesa sin salir de la conversación.
