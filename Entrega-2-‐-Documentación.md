@@ -88,3 +88,4 @@ Como dueño del hotel, quiero enviar una encuesta de satisfacción a los huéspe
 * CA4 - Las respuestas quedan asociadas a la reserva y al huésped.
 * CA5 - Visualización en el panel: El administrador ve las respuestas con filtros por período y el promedio de calificaciones por aspecto.
 * CA6 - Solo usuarios autenticados con rol Administrador pueden ver los resultados.
+* CA7 - El admin puede elegir que reseñas mostrar en la landing page.
