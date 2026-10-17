@@ -22,18 +22,6 @@ Como administrador del hotel, quiero cargar, visualizar y eliminar documentos (P
 * CA6 - Solo usuarios autenticados con rol Administrador pueden acceder a esta sección.
 
 
-## US-12: Mejora del ofrecimiento de fechas para evitar huecos de un día
-
-### Descripción:
-Como deuño del hotel, quiero que Chamber evite ofrecer o aceptar fechas que dejen una noche suelta e imposible de vender entre dos reservas, para maximizar la ocupación y reducir las noches perdidas.
-
-### Criterios de Aceptación:
-* CA1 - Al cotizar o sugerir fechas, se detecta si la reserva dejaría una única noche libre entre esa reserva y otra existente (antes o después) en la misma habitación.
-* CA2 - Entre las alternativas disponibles, el bot prioriza las que no generan huecos de un día y no las ofrece si existe una opción equivalente sin hueco.
-* CA3 - Si la fecha pedida genera un hueco, Chamber propone con tono cordial una variante cercana (extender o correr un día) que lo evite, sin imponerla.
-* CA4 - Si el huésped insiste en las fechas originales y la habitación está disponible, se permite la reserva.
-* CA5 - El cambio mantiene las reglas de la US-7 (misma cantidad de noches, rango acotado de búsqueda) y no afecta la carga manual desde el panel.
-
 ## US-13: Campañas masivas por Telegram
 
 ### Descripción:
