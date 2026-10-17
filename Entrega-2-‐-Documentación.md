@@ -50,7 +50,7 @@ Como administrador del hotel, quiero definir las políticas de cancelación y ge
 * CA6 - Las reservas canceladas conservan la política aplicada y el monto devuelto, y esta información alimenta los indicadores de ingresos.
 * CA7 - Se mantiene la cancelación segura de la US-5 (doble confirmación y liberación inmediata de la habitación).
 
-## US-15: Landing pública para huéspedes (galerías y menús)
+## US-15: Landing pública para huéspedes
 
 ### Descripción:
 Como huésped, quiero acceder desde Chamber a una página web del hotel donde pueda ver las galerías de fotos y los menús del restaurante y del room service, para conocer la oferta con comodidad y decidir qué pedir o reservar.
