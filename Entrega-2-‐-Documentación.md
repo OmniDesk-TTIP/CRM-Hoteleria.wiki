@@ -1,5 +1,5 @@
 
-### Resumen ejecutivo
+## 📌 Resumen ejecutivo
 En esta entrega el hotel puede "enseñarle" cosas nuevas a Chamber sin tocar código (reglas base cargadas como documentos), que Chamber venda más servicios además de las habitaciones (spa y restaurante). Además pulimos como el bot ofrece fechas para las reservas, definimos las políticas de cancelación y agregamos encuestas de satisfacción post check-out de los huéspedes cuyas respuestas aparecen en la nueva landing del hotel.
 
 ### Qué decisiones tuvimos que tomar:
