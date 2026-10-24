@@ -3,6 +3,24 @@
 En esta entrega el hotel puede "enseñarle" cosas nuevas a Chamber sin tocar código (reglas base cargadas como documentos), que Chamber venda más servicios además de las habitaciones y que el hotel se comunique con sus huéspedes antes, durante y después de la estadía. Además pulimos como el bot ofrece fechas para las reservas y definimos las políticas de cancelación.
 
 ### Qué decisiones tuvimos que tomar:
+**Base de conocimiento con embeddings en lugar de reglas en el prompt:** Para que el admin del hotel pueda cambiar la información sin tocar código, decidimos que las reglas se carguen como documentos. Al subirlos se divide el texto en partes, se generan los embeddings y se guardan en la base de datos. Cuando el huésped hace una consulta, se buscan solo las partes relacionadas y se le pasan a Gemini.
+
+**Solo PDF:** Limitamos el formatos de los documentos con las reglas a PDF porque es uno de los mas comunes para este tipo de información y se puede sacar el texto de forma confiable. Para no dejar información vieja, al eliminar un documento se borran también sus embeddings.
+
+**Campañas solo a clientes que ya hablaron con Chamber:** Telegram no deja que un bot le escriba a alguien que nunca inició una conversación con él, así que los destinatarios salen de los usuarios que ya interactuaron con Chamber. Definimos tres grupos (todos, con reserva confirmada y sin reserva).
+
+**Envío de campañas por lotes**: Para respetar los límites de Telegram, los mensajes se mandan en grupos y en segundo plano, de forma que el panel y el bot siguen funcionando normal mientras tanto. Además registramos cuántos mensajes fallaron, para que el hotel sepa cuánto alcance real tuvo cada campaña.
+
+**Devoluciones no automáticas:** Decidimos que el sistema calcule el monto a devolver según la política, pero que no haga el reintegro automatico. Cada devolución queda como “pendiente” y el admin/empleado la marca como realizada cuando la hace. Así se mantiene el control sobre la plata que sale y evitamos errores en reintegros automáticos.
+
+**Guardar la política aplicada en cada reserva**: Al cancelar, se guarda qué política se aplicó y cuánto se devolvió. Si después el hotel cambia sus políticas, el historial no se modifica y los indicadores de ingresos siguen siendo correctos.
+
+**Servicios internos solo para huéspedes con reserva:** Chamber ofrece el spa y el restaurant solo a quienes tienen una reserva confirmada o están alojados porque son servicios pensados para huéspedes del hotel.
+
+**Turnos y mesas:** Los pedidos de spa y de restaurante quedan registrados como solicitudes en el panel del admin en vez de confirmarse automáticamente. Manejar la agenda y la capacidad de cada cosa agregaba mucha complejidad para esta entrega, y de esta forma el personal confirma con el huésped.
+
+**Encuesta en un formulario web:** La encuesta se completa en un formulario y Chamber solo manda el link en lugar de hacerla en la conversación. Así es más fácil validar que estén las calificaciones, controlar que haya una sola respuesta por reserva y guardar los datos ordenados para sacar promedios.
+
 
 ### Qué se agregó/modificó en esta iteración:
 Para la entrega N°2 se implementaron las siguientes funcionalidades:
