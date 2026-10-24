@@ -3,16 +3,6 @@
 ## 📌 Resumen ejecutivo
 En esta iteración, el objetivo principal fue evolucionar la Prueba de Concepto hacia un producto utilizable por el personal del hotel: pasamos de un flujo conversacional que funcionaba de punta a punta para el huésped a una **plataforma de gestión completa**. El foco estuvo puesto en tres ejes: que el hotel pueda **controlar su operación** (reservas e inventario de habitaciones), que pueda **intervenir cuando el bot no alcanza** (derivación a un operador humano) y que pueda **medir el impacto** de la automatización (dashboards operativos y de métricas), mejorando además la conversión del bot con la sugerencia proactiva de fechas alternativas.
 
-## 🚀 Qué se agregó/modificó en esta iteración
-Sobre las bases de la POC, se implementaron las siguientes funcionalidades:
-
-*   **Gestión de Reservas (US-5):** Panel de administración con listado paginado y filtros por estado y fecha, y alta, edición y cancelación manual de reservas. Cada reserva registra su origen (Bot o Manual) y toda alta o modificación valida la disponibilidad en PostgreSQL para evitar solapamientos.
-*   **Inventario de Habitaciones (US-6):** CRUD completo de habitaciones (número, tipo, capacidad, precio base y estado) con validación de duplicados y precios positivos. Los cambios impactan de inmediato en las cotizaciones del bot.
-*   **Sugerencia de Fechas Alternativas (US-7):** Cuando no hay disponibilidad en la fecha pedida, el servicio busca bloques libres de la misma cantidad de noches cerca de la fecha original, y Chamber los ofrece con un tono empático en lugar de cortar la conversación.
-*   **Intervención Manual / Handover (US-8):** Detección de pedidos de atención humana, silenciamiento del bot por sesión de chat, vista de chats en el panel para leer el historial y responder al huésped por Telegram, y control para devolver la conversación a Chamber.
-*   **Panel de Control Operativo (US-9):** Pantalla "Home" que consolida alertas de atención inmediata (chats derivados, reservas pendientes, check-ins del día), el mapa de ocupación de los próximos 14 días, los próximos ingresos y los indicadores de ingresos del mes.
-*   **Dashboard de Métricas del Bot (US-10):** Estadísticas de ventas por origen (Bot vs. Manual), tasa de derivación a humano e ingresos generados de forma automática vía Mercado Pago, con filtros temporales.
-
 ## ⚖️ Qué decisiones tuvieron que tomar
 
 *   **Construcción del Front-End Administrativo:** Lo que quedó fuera de la POC pasó a ser el eje de esta entrega. Se priorizó el panel en React para que el hotel pueda operar sin depender de la base de datos ni de intervenciones técnicas.
@@ -23,6 +13,9 @@ Sobre las bases de la POC, se implementaron las siguientes funcionalidades:
 *   **Dos Vistas con Propósitos Distintos:** Se separó el panel operativo del día a día (US-9: qué atender hoy) del dashboard de métricas (US-10: qué tan bien funciona el bot), para que cada rol vea la información relevante a su tarea sin mezclar operación y análisis.
 
 ---
+
+## 🚀 Qué se agregó/modificó en esta iteración
+Se implementaron las siguientes funcionalidades:
 
 # US-5: Gestión de reservas en el panel de administración
 
