@@ -20,7 +20,7 @@ En esta entrega el hotel puede "enseñarle" cosas nuevas a Chamber sin tocar có
 **Encuesta en un formulario web:** La encuesta se completa en un formulario y Chamber solo manda el link en lugar de hacerla en la conversación. Así es más fácil validar que estén las calificaciones, controlar que haya una sola respuesta por reserva y guardar los datos ordenados para sacar promedios.
 
 
-### Qué se agregó/modificó en esta iteración:
+## 🚀 Qué se agregó/modificó en esta iteración
 Para la entrega N°2 se implementaron las siguientes funcionalidades:
 
 ## US-11: Administración de las reglas base del hotel (base de conocimiento)
