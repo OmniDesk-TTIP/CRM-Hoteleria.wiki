@@ -90,8 +90,7 @@ Como huésped (con reserva confirmada o alojado), quiero que Chamber me ofrezca 
 * CA3 - El huésped puede consultar servicios, menú y precios por conversación, y Chamber responde con la información cargada en el panel.
 * CA4 - Solicitud de turno (Spa): El huésped puede solicitar un servicio de spa; la solicitud queda registrada y visible en el panel.
 * CA5 - Solicitud de mesa (Restó): El huésped puede pedir una mesa indicando fecha, horario y cantidad de personas; la solicitud queda registrada y visible en el panel.
-* CA6 - El administrador puede subir, ordenar y eliminar las fotos del spa y del restó desde el panel. Las galerías se muestran en la landing y Chamber comparte el link cuando el huésped quiere ver el espacio.
-* CA7 - Si un servicio o ítem se deshabilita, Chamber deja de ofrecerlo en la próxima consulta y deja de mostrarse en la landing.
+* CA6 - Si un servicio o ítem se deshabilita, Chamber deja de ofrecerlo en la próxima consulta y deja de mostrarse en la landing.
 
 ## US-18: Encuesta de satisfacción post-estadía
 ### Descripción:
