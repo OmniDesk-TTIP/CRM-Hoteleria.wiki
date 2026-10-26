@@ -3,7 +3,7 @@
 ## 📌 Resumen ejecutivo
 En esta iteración, el objetivo principal fue evolucionar la Prueba de Concepto hacia un producto utilizable por el personal del hotel: pasamos de un flujo conversacional que funcionaba de punta a punta para el huésped a una **plataforma de gestión completa**. El foco estuvo puesto en tres ejes: que el hotel pueda **controlar su operación** (reservas e inventario de habitaciones), que pueda **intervenir cuando el bot no alcanza** (derivación a un operador humano) y que pueda **medir el impacto** de la automatización (dashboards operativos y de métricas), mejorando además la conversión del bot con la sugerencia proactiva de fechas alternativas.
 
-## ⚖️ Qué decisiones tuvieron que tomar
+## ⚖️ Qué decisiones tuvimos que tomar
 
 *   **Construcción del Front-End Administrativo:** Lo que quedó fuera de la POC pasó a ser el eje de esta entrega. Se priorizó el panel en React para que el hotel pueda operar sin depender de la base de datos ni de intervenciones técnicas.
 *   **Baja Lógica (Soft Delete) en Reservas y Habitaciones:** En lugar de borrar registros, se decidió cancelar reservas y deshabilitar habitaciones mediante un cambio de estado. Esto preserva el historial y las reservas pasadas asociadas, y alimenta correctamente las métricas.
