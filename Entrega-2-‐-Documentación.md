@@ -2,7 +2,7 @@
 ## 📌 Resumen ejecutivo
 En esta entrega el hotel puede "enseñarle" cosas nuevas a Chamber sin tocar código (reglas base cargadas como documentos), que Chamber venda más servicios además de las habitaciones (spa y restaurante). Además pulimos como el bot ofrece fechas para las reservas, definimos las políticas de cancelación y agregamos encuestas de satisfacción post check-out de los huéspedes cuyas respuestas aparecen en la nueva landing del hotel.
 
-## ⚖️ Qué decisiones tuvieron que tomar
+## ⚖️ Qué decisiones tuvimos que tomar
 **Base de conocimiento con embeddings en lugar de reglas en el prompt:** Para que el admin del hotel pueda cambiar la información sin tocar código, decidimos que las reglas se carguen como documentos. Al subirlos se divide el texto en partes, se generan los embeddings y se guardan en la base de datos. Cuando el huésped hace una consulta, se buscan solo las partes relacionadas y se le pasan a Gemini.
 
 **Solo PDF o TXT:** Limitamos el formatos de los documentos con las reglas a PDF o TXT porque es de los mas comunes para este tipo de información y se puede sacar el texto de forma simple. Para no dejar información vieja, al eliminar un documento se borran también sus embeddings.
