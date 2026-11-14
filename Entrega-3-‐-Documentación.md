@@ -18,7 +18,7 @@
 * CA6: Una foto cargada, reordenada o eliminada se refleja en la landing sin necesidad de un nuevo despliegue. Si una sección todavía no tiene fotos, la landing no muestra una galería vacía ni imágenes rotas.
 * CA7: Solo usuarios autenticados con rol Administrador pueden subir, ordenar o eliminar fotos. La landing expone únicamente las fotos publicadas y ningún dato del panel.
 
-## US-20: Filtro adicional de destinatarios en campañas masivas
+## US-13: Filtro adicional de destinatarios en campañas masivas (Agregado)
 ### Descripción:
 **Como** administrador del hotel, **quiero** segmentar los destinatarios de una campaña por el estado y las fechas de su estadía, **para** enviar cada promoción o aviso solo a los huéspedes a quienes les interesa y evitar mensajes irrelevantes.
 
