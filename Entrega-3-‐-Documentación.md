@@ -16,8 +16,7 @@
 * CA4: El administrador puede eliminar una foto, previa confirmación en pantalla. Al hacerlo se borra el archivo y deja de mostrarse en la landing.
 * CA5: La landing obtiene las fotos del spa y del restó desde la API, en lugar de usar imágenes fijas, y las muestra en la galería de cada sección respetando el orden definido en el panel.
 * CA6: Una foto cargada, reordenada o eliminada se refleja en la landing sin necesidad de un nuevo despliegue. Si una sección todavía no tiene fotos, la landing no muestra una galería vacía ni imágenes rotas.
-* CA7: Las imágenes se optimizan (tamaño y peso) para que las galerías carguen rápido y se vean bien en celulares, porque el acceso es desde Telegram.
-* CA8: Solo usuarios autenticados con rol Administrador pueden subir, ordenar o eliminar fotos. La landing expone únicamente las fotos publicadas y ningún dato del panel.
+* CA7: Solo usuarios autenticados con rol Administrador pueden subir, ordenar o eliminar fotos. La landing expone únicamente las fotos publicadas y ningún dato del panel.
 
 ## US-20: Filtro adicional de destinatarios en campañas masivas
 ### Descripción:
