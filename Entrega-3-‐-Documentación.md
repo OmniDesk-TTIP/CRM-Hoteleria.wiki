@@ -20,7 +20,7 @@
 
 ## US-13: Filtro adicional de destinatarios en campañas masivas (Agregado)
 ### Descripción:
-**Como** administrador del hotel, **quiero** segmentar los destinatarios de una campaña por el estado y las fechas de su estadía, **para** enviar cada promoción o aviso solo a los huéspedes a quienes les interesa y evitar mensajes irrelevantes.
+**Como** administrador del hotel, **quiero** segmentar los destinatarios de una campaña por el estado y huéspedes de su estadía, **para** enviar cada promoción o aviso solo a quienes me interesa y evitar mensajes irrelevantes.
 
 ### Criterios de Aceptación:
 * CA1: Además de las opciones ya existentes (todos los contactos, huéspedes con reserva confirmada o contactos sin reserva), el administrador puede filtrar por estado de la estadía: alojados actualmente, con check-in próximo o con estadía finalizada.
