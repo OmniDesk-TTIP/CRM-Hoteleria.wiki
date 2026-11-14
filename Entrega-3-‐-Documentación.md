@@ -1,6 +1,21 @@
 # 📌 Resumen ejecutivo
 
+En la tercer entrega el objetivo fue llevar a OmniDesk de una herramienta de atención y gestión de reservas a una **plataforma comercial y de servicios completa para el hotel**. El foco estuvo en cuatro ejes:
+
+- **Cuidar el ciclo de la reserva:** las reservas pendientes ahora vencen automáticamente y Chamber intenta recuperarlas antes y después del vencimiento (US-22). Además, el huésped recibe un recordatorio previo al check-in y un mensaje de bienvenida el día de su llegada (US-23).
+- **Generar más ventas:** el administrador puede crear y administrar promociones que Chamber aplica al cotizar (US-21), y segmentar con más precisión las campañas masivas según el estado de la estadía del huésped (US-13).
+- **Ofrecer servicios dentro del hotel:** el huésped alojado puede pedir room service por chat y pagarlo con un link (US-24), y recibir por Telegram cartas en PDF del restó, el room service y el spa (US-25).
+- **Mantener el contenido sin depender de un cambio técnico:** las galerías de fotos del spa y del restó se administran desde el panel y se reflejan en la landing (US-19).
+
 # ⚖️ Qué decisiones tuvimos que tomar
+
+* **Las promociones no se acumulan:** cuando a una misma reserva le corresponden varias promociones, se aplica solo la de mayor beneficio para el huésped. Evita descuentos impredecibles y simplifica el cálculo del precio final y de los indicadores de ingresos. Además, si una reserva con promoción se cancela, la devolución se calcula sobre el monto efectivamente abonado, según la política de cancelación vigente.
+* **Vencimiento automático con plazo configurable:** para no bloquear habitaciones que nadie va a ocupar, toda reserva pendiente tiene una fecha de vencimiento, calculada con un plazo que el administrador configura desde el panel.
+* **Recuperar antes de perder la reserva:** en lugar de solo dejar vencer las reservas, Chamber envía un recordatorio una única vez antes del vencimiento y, si la reserva vence, ofrece retomarla con los mismos datos o proponer alternativas si ya no hay disponibilidad.
+* **Mensajes automáticos solo para reservas confirmadas y sin efectos secundarios:** los recordatorios y la bienvenida se envían una sola vez por reserva, no se envían para reservas pendientes, vencidas o canceladas, y si un envío falla (por ejemplo, el huésped bloqueó al bot) se registra sin afectar al resto de los envíos ni al estado de la reserva.
+* **Room service restringido a huéspedes alojados y con confirmación obligatoria:** Chamber solo lo ofrece a quienes están actualmente alojados, valida que los ítems existan y estén disponibles, y no registra ningún pedido sin que el huésped confirme el resumen.
+* **PDF generado automáticamente desde el panel:** las cartas se arman en el momento con la información cargada en el panel (solo ítems habilitados) en lugar de mantener archivos fijos.
+* **Landing alimentada por la API:** se reemplazaron las imágenes fijas por galerías que la landing obtiene de la API, respetando el orden definido en el panel.
 
 # 🚀 Qué se agregó/modificó en esta iteración
 ### Para la entrega N°3 se implementaron las siguientes funcionalidades:
