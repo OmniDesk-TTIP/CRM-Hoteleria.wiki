@@ -2,9 +2,9 @@
 
 En la cuarta entrega el objetivo fue que OmniDesk acompañe al huésped **hasta el final de su estadía**: hasta ahora el sistema cubría la reserva y los servicios, pero lo que el huésped consumía durante la estadía se pagaba por separado y no quedaba registrado en un solo lugar. Para eso se incorporó la **cuenta corriente de la estadía**, con foco en tres ejes:
 
-- **Saber en todo momento cuánto debe el huésped y por qué:** cada reserva confirmada tiene una cuenta donde queda registrado cada consumo, cada pago y cada corrección, con quién lo registró y cuándo, y el saldo se ve al instante desde el panel (US-26).
-- **Consumir sin pagar cada cosa por separado:** al pedir room service, Chamber le ofrece al huésped pagarlo con el link o cargarlo a la habitación, y el staff carga a la cuenta los consumos del restó, del bar y los extras de recepción. Recepción registra los pagos, incluso en partes y con distintos medios (US-27).
-- **Cerrar la estadía sin consumos sin cobrar:** el checkout solo se completa con la cuenta saldada, cierra la cuenta y deja de habilitar al huésped como alojado, y el hotel puede entregarle el estado de cuenta en PDF con todo lo que consumió y pagó (US-28).
+- **Saber en todo momento cuánto debe el huésped y que debe:** cada reserva confirmada tiene una cuenta donde queda registrado cada consumo, cada pago y cada corrección, con quién lo registró y cuándo, y el saldo se ve al instante desde el panel.
+- **Consumir sin pagar cada cosa por separado:** al pedir room service, Chamber le ofrece al huésped pagarlo con el link o cargarlo a la habitación, y el staff carga a la cuenta los consumos del restó, del bar y los extras de recepción. Recepción registra los pagos, incluso en partes y con distintos medios.
+- **Cerrar la estadía sin consumos sin cobrar:** el checkout solo se completa con la cuenta saldada, cierra la cuenta y deja de habilitar al huésped como alojado, y el hotel puede entregarle el estado de cuenta en PDF con todo lo que consumió y pagó.
 
 # ⚖️ Qué decisiones tuvimos que tomar
 
